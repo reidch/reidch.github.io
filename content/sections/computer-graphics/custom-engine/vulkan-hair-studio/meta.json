@@ -1,0 +1,25 @@
+{
+  "type": "project",
+  "status": "published",
+  "date": "2026-10-11",
+  "featured": true,
+  "github": "https://github.com/reidch/VulkanHairStudio",
+  "title": {
+    "en": "From Style to Strands",
+    "ja": "From Style to Strands",
+    "zh": "From Style to Strands"
+  },
+  "summary": {
+    "en": "An interactive C++/Vulkan hair studio that generates 110,000 strands from procedural style controls, animates 1,600 GPU guides, and renders directional fiber color and highlights.",
+    "ja": "プロシージャルな造形制御から110,000本の毛髪を生成し、1,600本のGPUガイドで動かし、方向性反射によって毛髪の色とハイライトを描画するC++／Vulkan製インタラクティブヘアスタジオ。",
+    "zh": "基于 C++ 与 Vulkan 的交互式发型工作室：从参数化造型生成 110,000 根发丝，以 1,600 根 GPU 引导发丝驱动运动，并通过方向性反射计算发色与高光。"
+  },
+  "tags": [
+    "Vulkan",
+    "C++",
+    "Procedural Grooming",
+    "GPU Hair Simulation",
+    "Mesh Shaders",
+    "Hair Rendering"
+  ]
+}

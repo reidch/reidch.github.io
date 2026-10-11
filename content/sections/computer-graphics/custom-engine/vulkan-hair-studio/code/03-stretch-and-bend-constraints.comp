@@ -1,0 +1,39 @@
+// Source: shaders/guide_sim.comp
+// Selected implementation excerpt
+
+void stretchConstraint(uint a,uint b,float dt){
+    vec3 d=sPos[b]-sPos[a];
+    float len=max(length(d),1e-7);
+    float restLen=max(length(sRest[b]-sRest[a]),1e-7);
+    float C=len-restLen;
+    vec3 n=d/len;
+    float wa=a==0u?0.0:1.0;
+    float wb=1.0;
+    float alpha=max(sim.dtSolver.y,0.0)/(dt*dt);
+    float dl=-C/max(wa+wb+alpha,1e-8);
+    sPos[a]+=wa*dl*(-n);
+    sPos[b]+=wb*dl*( n);
+}
+
+void bendConstraint(uint i,float dt){
+    uint a=i-1u,b=i,c=i+1u;
+    vec3 e1=sPos[b]-sPos[a];
+    vec3 e2=sPos[c]-sPos[b];
+    float l1=max(length(e1),1e-6), l2=max(length(e2),1e-6);
+    float cosNow=clamp(dot(e1,e2)/(l1*l2),-0.9999,0.9999);
+
+    vec3 r1=sRest[b]-sRest[a];
+    vec3 r2=sRest[c]-sRest[b];
+    float rl1=max(length(r1),1e-6), rl2=max(length(r2),1e-6);
+    float cosRest=clamp(dot(r1,r2)/(rl1*rl2),-0.9999,0.9999);
+    float C=cosNow-cosRest;
+
+    vec3 g1=e2/(l1*l2)-cosNow*e1/(l1*l1);
+    vec3 g2=e1/(l1*l2)-cosNow*e2/(l2*l2);
+    vec3 ga=-g1, gb=g1-g2, gc=g2;
+    float wa=a==0u?0.0:1.0, wb=1.0, wc=1.0;
+    float alpha=max(sim.dtSolver.z,0.0)/(dt*dt);
+    float denom=wa*dot(ga,ga)+wb*dot(gb,gb)+wc*dot(gc,gc)+alpha;
+    float dl=-C/max(denom,1e-8);
+    sPos[a]+=wa*dl*ga; sPos[b]+=wb*dl*gb; sPos[c]+=wc*dl*gc;
+}
