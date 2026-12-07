@@ -1,0 +1,38 @@
+#version 450 core
+layout(local_size_x = 256) in;
+layout(std430,binding=7) buffer P { vec3 newParticleP[]; };
+layout(std430,binding=8) buffer V { vec3 newParticleV[]; };
+layout(std430,binding=9) buffer F { vec3 newParticleF[]; };
+uniform uint particleLength;
+uniform float mass;
+uniform float dt;
+const float lo=0.20;
+const float hi=63.80;
+const float restitution=0.1;
+const float contactSpeed=0.10;
+bool invalid(float x) { return isnan(x)||isinf(x); }
+void integrateAxis(inout float p,inout float v,float a) {
+    p=clamp(p,lo,hi);
+    v+=a*dt;
+    p+=v*dt;
+    if(p<=lo) {
+        p=lo;
+        if(v<0.0) v=abs(v)<contactSpeed?0.0:-restitution*v;
+    }
+    if(p>=hi) {
+        p=hi;
+        if(v>0.0) v=abs(v)<contactSpeed?0.0:-restitution*v;
+    }
+}
+void main() {
+    uint i=gl_GlobalInvocationID.x;
+    if(i>=particleLength) return;
+    vec3 p=newParticleP[i], v=newParticleV[i], a=newParticleF[i]/mass;
+    for(int k=0;k<3;++k) {
+        if(invalid(p[k])) p[k]=32.0;
+        if(invalid(v[k])) v[k]=0.0;
+        if(invalid(a[k])) a[k]=k==1?-9.8:0.0;
+        integrateAxis(p[k],v[k],a[k]);
+    }
+    newParticleP[i]=p; newParticleV[i]=v;
+}

@@ -1,0 +1,32 @@
+#version 450 core
+layout(local_size_x = 256) in;
+layout(std430,binding=0) readonly buffer OldP { vec4 oldP[]; };
+layout(std430,binding=1) readonly buffer OldV { vec4 oldV[]; };
+layout(std430,binding=2) readonly buffer OldF { vec4 oldF[]; };
+layout(std430,binding=7) writeonly buffer NewP { vec4 newP[]; };
+layout(std430,binding=8) writeonly buffer NewV { vec4 newV[]; };
+layout(std430,binding=9) writeonly buffer NewF { vec4 newF[]; };
+uniform uint oldCount;
+uniform uint newCount;
+uniform uint seed;
+uint hash(uint x) {
+    x ^= x >> 16u; x *= 0x7feb352du; x ^= x >> 15u; x *= 0x846ca68bu; return x ^ (x >> 16u);
+}
+float random(uint x) { return float(hash(x) & 0x00ffffffu) / 16777216.0; }
+void main() {
+    uint i=gl_GlobalInvocationID.x;
+    if(i>=newCount) return;
+    if(newCount<oldCount || i<oldCount) {
+        uint j=i;
+        if(newCount<oldCount) j=uint(floor((double(i)+0.5)*double(oldCount)/double(newCount)));
+        newP[i]=oldP[j]; newV[i]=oldV[j]; newF[i]=oldF[j];
+    } else {
+        uint j=i-oldCount;
+        uint k=j%(80u*80u);
+        uint h=hash(j+seed*100003u);
+        float x=(float(k%80u)+0.5)*0.8+(random(h)-0.5)*0.2;
+        float z=(float(k/80u)+0.5)*0.8+(random(h+1u)-0.5)*0.2;
+        float y=63.5-float(j/6400u)*0.390625+(random(h+2u)-0.5)*0.2;
+        newP[i]=vec4(x,y,z,1.0); newV[i]=vec4(0.0,-1.0,0.0,0.0); newF[i]=vec4(0.0);
+    }
+}
