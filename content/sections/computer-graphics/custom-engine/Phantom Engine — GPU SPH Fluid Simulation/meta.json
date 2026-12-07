@@ -1,0 +1,49 @@
+{
+  "type": "project",
+  "status": "published",
+  "date": "2026-07-16",
+  "featured": true,
+  "github": "",
+  "title": {
+    "en": "GPU SPH Fluid Simulation",
+    "ja": "GPU SPH流体シミュレーション",
+    "zh": "GPU SPH 流体模拟"
+  },
+  "summary": {
+    "en": "GPU-based SPH fluid simulation with dynamic particle counts from 50,000 to one million, interactive solid boundaries, screen-space water rendering and velocity-field visualisation.",
+    "ja": "5万から100万粒子まで実行時に調整可能なGPU SPH流体シミュレーション。固体とのインタラクション、スクリーンスペース水面レンダリング、速度場の可視化に対応。",
+    "zh": "基于 GPU 的 SPH 流体模拟，支持5万至100万粒子的动态调整、固体交互、屏幕空间水面渲染及速度场可视化。"
+  },
+  "tags": [
+    {
+      "en": "GPU Simulation",
+      "ja": "GPUシミュレーション",
+      "zh": "GPU 仿真"
+    },
+    {
+      "en": "SPH",
+      "ja": "SPH",
+      "zh": "SPH"
+    },
+    {
+      "en": "Compute Shader",
+      "ja": "Compute Shader",
+      "zh": "Compute Shader"
+    },
+    {
+      "en": "Screen-Space Fluid",
+      "ja": "スクリーンスペース流体",
+      "zh": "屏幕空间流体"
+    },
+    {
+      "en": "Real-Time Rendering",
+      "ja": "リアルタイムレンダリング",
+      "zh": "实时渲染"
+    },
+    {
+      "en": "Fluid–Solid Interaction",
+      "ja": "流体・固体インタラクション",
+      "zh": "流固交互"
+    }
+  ]
+}

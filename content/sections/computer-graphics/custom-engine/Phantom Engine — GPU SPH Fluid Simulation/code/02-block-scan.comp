@@ -1,0 +1,27 @@
+#version 450 core
+layout(local_size_x=256) in;
+layout(std430,binding=5) buffer Offsets { uint tileOffset[]; };
+layout(std430,binding=6) buffer Sums { uint blockSum[]; };
+shared uint sums[1024];
+void main() {
+    uint t=gl_LocalInvocationID.x;
+    for(uint i=t;i<1024;i+=256) sums[i]=blockSum[i];
+    barrier();
+    for(uint stride=1;stride<1024;stride*=2) {
+        for(uint i=t;i<1024/(2*stride);i+=256) {
+            uint j=(i+1)*2*stride-1;
+            sums[j]+=sums[j-stride];
+        }
+        barrier();
+    }
+    if(t==0) { tileOffset[262144]=sums[1023]; sums[1023]=0; }
+    barrier();
+    for(uint stride=512;stride>0;stride/=2) {
+        for(uint i=t;i<1024/(2*stride);i+=256) {
+            uint j=(i+1)*2*stride-1;
+            uint a=sums[j-stride]; sums[j-stride]=sums[j]; sums[j]+=a;
+        }
+        barrier();
+    }
+    for(uint i=t;i<1024;i+=256) blockSum[i]=sums[i];
+}

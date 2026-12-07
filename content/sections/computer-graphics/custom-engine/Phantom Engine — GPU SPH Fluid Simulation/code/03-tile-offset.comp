@@ -1,0 +1,17 @@
+#version 450 core
+
+layout(local_size_x = 256) in;
+
+layout(std430, binding = 5) buffer tileOffsetBuffer{
+    uint tileOffset[];
+};
+
+layout(std430, binding = 6) buffer blockSumBuffer{
+    uint blockSum[];
+};
+
+void main(){
+    uint tid = gl_LocalInvocationID.x;
+    uint bid = gl_WorkGroupID.x;
+    tileOffset[bid * 256 + tid] += blockSum[bid];
+}
